@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ดร.บัณฑิต นิตย์คำหาญ | Dr. Bandit Nitkhamhan - Academic Portfolio</title>
+    <meta name="description" content="เว็บไซต์ส่วนตัวและผลงานวิชาการ ดร.บัณฑิต นิตย์คำหาญ อาจารย์ประจำวิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น คณะสาธารณสุขศาสตร์และสหเวชศาสตร์ สถาบันพระบรมราชชนก">
+    
+    <!-- Google Fonts: Inter & Prompt for clean, minimalist Thai-English typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons for crisp minimalist icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        },
+                        teal: {
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar for minimalist look */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #44403c;
+        }
+        /* Subtle fade-in animation */
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 dark:bg-stone-900 dark:text-stone-100 antialiased selection:bg-teal-700 selection:text-white transition-colors duration-300">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-stone-50/85 dark:bg-stone-900/85 backdrop-blur-md border-b border-stone-200/70 dark:border-stone-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Name -->
+                <a href="#" class="font-semibold text-base sm:text-lg tracking-tight text-stone-900 dark:text-white flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-teal-700 inline-block"></span>
+                    <span data-i18n="nav_name">ดร.บัณฑิต นิตย์คำหาญ</span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-stone-600 dark:text-stone-400">
+                    <a href="#about" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors" data-i18n="nav_about">เกี่ยวกับ</a>
+                    <a href="#education" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors" data-i18n="nav_education">การศึกษา</a>
+                    <a href="#publications" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors" data-i18n="nav_publications">ผลงานวิชาการ</a>
+                    <a href="#teaching" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors" data-i18n="nav_teaching">การสอน</a>
+                    <a href="#contact" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors" data-i18n="nav_contact">ติดต่อ</a>
+                </nav>
+
+                <!-- Action Controls: Language & Dark Mode & Mobile Menu -->
+                <div class="flex items-center gap-2">
+                    <!-- Language Toggle -->
+                    <button id="langToggle" onclick="toggleLanguage()" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors" title="Switch Language">
+                        EN
+                    </button>
+                    
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" onclick="toggleTheme()" class="p-2 rounded-lg text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors" aria-label="Toggle Dark Mode">
+                        <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                        <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors" aria-label="Open Menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 px-4 pt-2 pb-4 space-y-1">
+            <a href="#about" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800" data-i18n="nav_about">เกี่ยวกับ</a>
+            <a href="#education" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800" data-i18n="nav_education">การศึกษา</a>
+            <a href="#publications" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800" data-i18n="nav_publications">ผลงานวิชาการ</a>
+            <a href="#teaching" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800" data-i18n="nav_teaching">การสอน</a>
+            <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800" data-i18n="nav_contact">ติดต่อ</a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-24">
+
+        <!-- Hero Section -->
+        <section id="about" class="fade-in pt-2">
+            <div class="flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-8 sm:gap-12">
+                <div class="space-y-4 flex-1">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-700/10 text-teal-800 dark:text-teal-300 text-xs font-medium">
+                        <span data-i18n="hero_badge">อาจารย์ • นักวิจัยด้านสาธารณสุขศาสตร์</span>
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 dark:text-white leading-tight">
+                        <span data-i18n="hero_title">ดร.บัณฑิต นิตย์คำหาญ</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg font-medium text-stone-600 dark:text-stone-300">
+                        <span data-i18n="hero_subtitle">Dr. Bandit Nitkhamhan (Dr.P.H.)</span>
+                    </p>
+                    
+                    <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed max-w-2xl" data-i18n="hero_affiliation">
+                        อาจารย์ประจำวิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น<br>
+                        คณะสาธารณสุขศาสตร์และสหเวชศาสตร์ สถาบันพระบรมราชชนก กระทรวงสาธารณสุข
+                    </p>
+
+                    <p class="text-sm text-stone-500 dark:text-stone-400 leading-relaxed pt-1 max-w-2xl" data-i18n="hero_bio">
+                        มีความเชี่ยวชาญและสนใจงานวิจัยด้านระบบสุขภาพและบริการปฐมภูมิ (Primary Health Care & Health Systems) อนามัยสิ่งแวดล้อม การประเมินคุณภาพและประสิทธิภาพการจัดบริการสุขภาพในโรงพยาบาลส่งเสริมสุขภาพตำบล (รพ.สต.) รวมถึงความเหลื่อมล้ำทางสังคมและสุขภาพของประชากรวัยทำงาน
+                    </p>
+
+                    <!-- Quick Academic Links -->
+                    <div class="flex flex-wrap items-center gap-3 pt-3">
+                        <a href="https://scholar.google.com/citations?user=OHsZdHYAAAAJ&hl=th" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs sm:text-sm font-medium hover:bg-stone-700 dark:hover:bg-stone-200 transition-colors">
+                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            <span>Google Scholar</span>
+                        </a>
+                        <a href="#publications" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 text-xs sm:text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                            <span data-i18n="btn_view_papers">ดูผลงานวิจัย</span>
+                        </a>
+                        <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 text-xs sm:text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span data-i18n="btn_copy_email">คัดลอกอีเมล</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Minimalist Profile Avatar -->
+                <div class="shrink-0">
+                    <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-700 bg-stone-200 dark:bg-stone-800 shadow-sm relative">
+                        <!-- Replace src with your actual profile photo path e.g., ./assets/profile.jpg -->
+                        <img 
+                            src="https://placehold.co/300x300/e7e5e4/44403c?text=Dr.+Bandit" 
+                            alt="ดร.บัณฑิต นิตย์คำหาญ" 
+                            onerror="this.src='https://placehold.co/300x300/e7e5e4/44403c?text=BN'"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Research Interests Tags -->
+            <div class="mt-10 pt-8 border-t border-stone-200/80 dark:border-stone-800">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-3" data-i18n="interests_label">
+                    ความเชี่ยวชาญและความสนใจทางวิชาการ / Research Interests
+                </h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 text-xs text-stone-700 dark:text-stone-300">Public Health Systems</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 text-xs text-stone-700 dark:text-stone-300">Primary Health Care (รพ.สต.)</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 text-xs text-stone-700 dark:text-stone-300">Environmental Health</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 text-xs text-stone-700 dark:text-stone-300">Social Disparities in Health</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 text-xs text-stone-700 dark:text-stone-300">Health Service Evaluation</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 text-xs text-stone-700 dark:text-stone-300">Community Health Development</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-3">
+                <h2 class="text-xl font-semibold text-stone-900 dark:text-white tracking-tight" data-i18n="sec_education">ประวัติการศึกษา</h2>
+                <span class="text-xs text-stone-400">Education</span>
+            </div>
+
+            <div class="space-y-6">
+                <!-- PhD / Dr.P.H. -->
+                <div class="relative pl-6 border-l-2 border-teal-700/40 dark:border-teal-500/40 space-y-1">
+                    <div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-teal-700 dark:bg-teal-400"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                        <h3 class="font-semibold text-base text-stone-900 dark:text-white" data-i18n="edu_phd_deg">สาธารณสุขศาสตรดุษฎีบัณฑิต (ส.ด.) สาขาวิชาสาธารณสุขศาสตร์</h3>
+                        <span class="text-xs font-medium text-teal-700 dark:text-teal-400 shrink-0">พ.ศ. 2563 (2020)</span>
+                    </div>
+                    <p class="text-sm text-stone-600 dark:text-stone-400" data-i18n="edu_phd_uni">มหาวิทยาลัยขอนแก่น (Khon Kaen University)</p>
+                    <p class="text-xs text-stone-500 dark:text-stone-500">Doctor of Public Health (Dr.P.H.) in Public Health</p>
+                </div>
+
+                <!-- Master's -->
+                <div class="relative pl-6 border-l-2 border-stone-200 dark:border-stone-700 space-y-1">
+                    <div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-stone-400 dark:bg-stone-500"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                        <h3 class="font-semibold text-base text-stone-900 dark:text-white" data-i18n="edu_msc_deg">สาธารณสุขศาสตรมหาบัณฑิต (ส.ม.) สาขาวิชาอนามัยสิ่งแวดล้อม</h3>
+                        <span class="text-xs font-medium text-stone-500 dark:text-stone-400 shrink-0">พ.ศ. 2550 (2007)</span>
+                    </div>
+                    <p class="text-sm text-stone-600 dark:text-stone-400" data-i18n="edu_msc_uni">มหาวิทยาลัยขอนแก่น (Khon Kaen University)</p>
+                    <p class="text-xs text-stone-500 dark:text-stone-500">Master of Public Health (M.P.H.) in Environmental Health</p>
+                </div>
+
+                <!-- Bachelor's -->
+                <div class="relative pl-6 border-l-2 border-stone-200 dark:border-stone-700 space-y-1">
+                    <div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-stone-400 dark:bg-stone-500"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                        <h3 class="font-semibold text-base text-stone-900 dark:text-white" data-i18n="edu_bsc_deg">สาธารณสุขศาสตรบัณฑิต (ส.บ.) สาขาวิชาสาธารณสุขศาสตร์</h3>
+                        <span class="text-xs font-medium text-stone-500 dark:text-stone-400 shrink-0">พ.ศ. 2546 (2003)</span>
+                    </div>
+                    <p class="text-sm text-stone-600 dark:text-stone-400" data-i18n="edu_bsc_uni">มหาวิทยาลัยมหาสารคาม (Mahasarakham University)</p>
+                    <p class="text-xs text-stone-500 dark:text-stone-500">Bachelor of Public Health (B.P.H.)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected Publications Section -->
+        <section id="publications" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+                <div>
+                    <h2 class="text-xl font-semibold text-stone-900 dark:text-white tracking-tight" data-i18n="sec_publications">ผลงานวิจัยและบทความวิชาการ</h2>
+                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5" data-i18n="pub_subtitle">Selected Peer-Reviewed Publications</p>
+                </div>
+
+                <!-- Filter & Search Controls -->
+                <div class="flex items-center gap-2">
+                    <div class="relative flex-1 sm:w-56">
+                        <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"></i>
+                        <input 
+                            type="text" 
+                            id="pubSearch" 
+                            oninput="filterPublications()" 
+                            placeholder="ค้นหาชื่อเรื่อง / ปี..." 
+                            class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-800 dark:text-stone-200 focus:outline-none focus:border-teal-700"
+                        >
+                    </div>
+                    <select id="pubTypeFilter" onchange="filterPublications()" class="px-2.5 py-1.5 text-xs rounded-lg bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 focus:outline-none focus:border-teal-700">
+                        <option value="all">ทั้งหมด</option>
+                        <option value="international">นานาชาติ</option>
+                        <option value="national">ระดับชาติ</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Publications List Container -->
+            <div id="publicationsList" class="space-y-4">
+                <!-- Populated dynamically via JavaScript for clean filtering & citation copy -->
+            </div>
+
+            <div class="pt-2">
+                <a href="https://scholar.google.com/citations?user=OHsZdHYAAAAJ&hl=th" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-teal-700 dark:text-teal-400 hover:underline">
+                    <span data-i18n="view_all_scholar">ดูรายการผลงานตีพิมพ์ทั้งหมดบน Google Scholar</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Teaching & Academic Roles Section -->
+        <section id="teaching" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-3">
+                <h2 class="text-xl font-semibold text-stone-900 dark:text-white tracking-tight" data-i18n="sec_teaching">ภาระงานสอนและบทบาททางวิชาการ</h2>
+                <span class="text-xs text-stone-400">Teaching & Academic Roles</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Card 1 -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-stone-800/50 border border-stone-200/80 dark:border-stone-800 space-y-2">
+                    <div class="flex items-center gap-2 text-teal-700 dark:text-teal-400">
+                        <i data-lucide="book-marked" class="w-4 h-4"></i>
+                        <span class="text-xs font-semibold uppercase tracking-wider" data-i18n="teach_grad">ระดับบัณฑิตศึกษา</span>
+                    </div>
+                    <h3 class="font-medium text-sm sm:text-base text-stone-900 dark:text-white" data-i18n="teach_grad_title">
+                        หลักสูตรสาธารณสุขศาสตรมหาบัณฑิต (ส.ม.)
+                    </h3>
+                    <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed" data-i18n="teach_grad_desc">
+                        อาจารย์ผู้สอนและอาจารย์ที่ปรึกษาวิทยานิพนธ์/การค้นคว้าอิสระ ด้านระเบียบวิธีวิจัยทางสาธารณสุข อนามัยสิ่งแวดล้อม และระบบสุขภาพ
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-stone-800/50 border border-stone-200/80 dark:border-stone-800 space-y-2">
+                    <div class="flex items-center gap-2 text-teal-700 dark:text-teal-400">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                        <span class="text-xs font-semibold uppercase tracking-wider" data-i18n="teach_undergrad">ระดับปริญญาตรี</span>
+                    </div>
+                    <h3 class="font-medium text-sm sm:text-base text-stone-900 dark:text-white" data-i18n="teach_undergrad_title">
+                        หลักสูตรสาธารณสุขศาสตรบัณฑิต (ส.บ.)
+                    </h3>
+                    <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed" data-i18n="teach_undergrad_desc">
+                        อาจารย์ประจำหลักสูตร สาขาวิชาสาธารณสุขชุมชน และสาขาวิชาทันตสาธารณสุข ดูแลการฝึกปฏิบัติการทางสาธารณสุขในชุมชน
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-3">
+                <h2 class="text-xl font-semibold text-stone-900 dark:text-white tracking-tight" data-i18n="sec_contact">ข้อมูลการติดต่อ</h2>
+                <span class="text-xs text-stone-400">Contact</span>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-stone-800/50 border border-stone-200/80 dark:border-stone-800 flex flex-col sm:flex-row justify-between gap-6">
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="building-2" class="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0 mt-1"></i>
+                        <div>
+                            <p class="font-medium text-stone-900 dark:text-white" data-i18n="contact_org">วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น</p>
+                            <p class="text-stone-500 dark:text-stone-400 text-xs mt-0.5" data-i18n="contact_address">
+                                90/1 ถนนอนามัย ตำบลในเมือง อำเภอเมืองขอนแก่น จังหวัดขอนแก่น 40000
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="mail" class="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0"></i>
+                        <span id="emailText" class="text-stone-700 dark:text-stone-300 font-mono text-xs sm:text-sm">bandit@scphkk.ac.th</span>
+                        <button onclick="copyEmail()" class="text-xs px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-700 text-stone-600 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-600 transition-colors">
+                            Copy
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="globe" class="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0"></i>
+                        <a href="https://www.scphkk.ac.th" target="_blank" rel="noopener noreferrer" class="text-stone-700 dark:text-stone-300 hover:text-teal-700 dark:hover:text-teal-400 text-xs sm:text-sm underline underline-offset-4">
+                            www.scphkk.ac.th
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Academic Profiles Box -->
+                <div class="flex flex-col justify-center space-y-2 sm:border-l sm:border-stone-200 dark:sm:border-stone-700 sm:pl-6">
+                    <span class="text-xs font-medium text-stone-400 uppercase tracking-wider">Academic Profiles</span>
+                    <a href="https://scholar.google.com/citations?user=OHsZdHYAAAAJ&hl=th" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-xs sm:text-sm text-stone-700 dark:text-stone-300 hover:text-teal-700 dark:hover:text-teal-400 py-1">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        <span>Google Scholar</span>
+                    </a>
+                    <a href="https://www.researchgate.net/scientific-contributions/Bandit-Nitkhamhan-2182480358" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-xs sm:text-sm text-stone-700 dark:text-stone-300 hover:text-teal-700 dark:hover:text-teal-400 py-1">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        <span>ResearchGate</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="border-t border-stone-200/80 dark:border-stone-800 py-8 mt-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
+            <p>© <span id="currentYear"></span> ดร.บัณฑิต นิตย์คำหาญ (Dr. Bandit Nitkhamhan). All rights reserved.</p>
+            <p>Hosted on GitHub Pages • Built with Tailwind CSS</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (Replaces alert() for clean UX) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 dark:text-teal-700"></i>
+            <span id="toastMessage">คัดลอกข้อมูลเรียบร้อยแล้ว</span>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 1. Publications Data (Curated from academic records)
+        const publications = [
+            {
+                year: "2026",
+                type: "national",
+                title: "Knowledge of General Medicine and Knowledge of Paracetamol Use among Community Members",
+                authors: "Bandit Nitkhamhan, Pennapa Sriring",
+                journal: "Isan Journal of Pharmaceutical Sciences (วารสารเภสัชศาสตร์อีสาน)",
+                doi: "10.14456/ijps.2026.1",
+                url: "https://he01.tci-thaijo.org/index.php/IJPS/article/view/282488"
+            },
+            {
+                year: "2025",
+                type: "national",
+                title: "การประเมินคุณภาพและประสิทธิภาพของการจัดบริการในโรงพยาบาลส่งเสริมสุขภาพตำบลหลังการถ่ายโอนไปสู่องค์การบริหารส่วนจังหวัด",
+                authors: "A. Sriyasak, C. Sridawruang, P. Sriring, B. Nitkhamhan, M. Chatchumni, et al.",
+                journal: "Journal of Health Systems Research (วารสารวิจัยระบบสาธารณสุข), 19(2), 180-193",
+                doi: "",
+                url: "https://he04.tci-thaijo.org/index.php/j_hsr/article/view/2821"
+            },
+            {
+                year: "2024",
+                type: "national",
+                title: "การประเมินประสิทธิภาพการบริหารจัดการระบบบริการด้านยาและการคุ้มครองผู้บริโภคด้านสุขภาพของโรงพยาบาลส่งเสริมสุขภาพตำบล สังกัดองค์การบริหารส่วนจังหวัด",
+                authors: "เพ็ญนภา ศรีหริ่ง, บัณฑิต นิตย์คำหาญ, และคณะ",
+                journal: "รายงานการวิจัยสถาบันวิจัยระบบสาธารณสุข (สวรส.)",
+                doi: "",
+                url: "https://scholar.google.com/citations?user=OHsZdHYAAAAJ&hl=th"
+            },
+            {
+                year: "2020",
+                type: "international",
+                title: "Social Disparities and Incapability to Work Due to Illness or Disability among Working-Age Population in Thailand",
+                authors: "Bandit Nitkhamhan, Wongsa Laohasiriwong, Nattapong Puttanapong, Peter Schlattmann",
+                journal: "Indian Journal of Public Health Research & Development, 11(7), 1124-1129",
+                doi: "",
+                url: "https://www.researchgate.net/publication/344042383_Social_Disparities_and_Incapability_to_Work_Due_to_Illness_or_Disability_among_Working-Age_Population_in_Thailand"
+            },
+            {
+                year: "2019",
+                type: "national",
+                title: "ผลของนิทานต่อสุขภาพช่องปากในเด็กเล็กที่ศูนย์พัฒนาเด็กเล็กท่าลาดขาว ตำบลท่าลาดขาว อำเภอโชคชัย จังหวัดนครราชสีมา",
+                authors: "บัณฑิต นิตย์คำหาญ, เจวลี ผ่องแผ้ว, และ อาภาภรณ์ พรมรักษา",
+                journal: "วารสารทันตาภิบาล (Thai Dental Nurse Journal), 30(2), 121-130",
+                doi: "",
+                url: "https://scholar.google.com/citations?user=OHsZdHYAAAAJ&hl=th"
+            }
+        ];
+
+        // 2. Bilingual Dictionary (TH / EN)
+        let currentLang = 'th';
+        const i18n = {
+            th: {
+                nav_name: "ดร.บัณฑิต นิตย์คำหาญ",
+                nav_about: "เกี่ยวกับ",
+                nav_education: "การศึกษา",
+                nav_publications: "ผลงานวิชาการ",
+                nav_teaching: "การสอน",
+                nav_contact: "ติดต่อ",
+                hero_badge: "อาจารย์ • นักวิจัยด้านสาธารณสุขศาสตร์",
+                hero_title: "ดร.บัณฑิต นิตย์คำหาญ",
+                hero_subtitle: "Dr. Bandit Nitkhamhan (Dr.P.H.)",
+                hero_affiliation: "อาจารย์ประจำวิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น<br>คณะสาธารณสุขศาสตร์และสหเวชศาสตร์ สถาบันพระบรมราชชนก กระทรวงสาธารณสุข",
+                hero_bio: "มีความเชี่ยวชาญและสนใจงานวิจัยด้านระบบสุขภาพและบริการปฐมภูมิ (Primary Health Care & Health Systems) อนามัยสิ่งแวดล้อม การประเมินคุณภาพและประสิทธิภาพการจัดบริการสุขภาพในโรงพยาบาลส่งเสริมสุขภาพตำบล (รพ.สต.) รวมถึงความเหลื่อมล้ำทางสังคมและสุขภาพของประชากรวัยทำงาน",
+                btn_view_papers: "ดูผลงานวิจัย",
+                btn_copy_email: "คัดลอกอีเมล",
+                interests_label: "ความเชี่ยวชาญและความสนใจทางวิชาการ / Research Interests",
+                sec_education: "ประวัติการศึกษา",
+                edu_phd_deg: "สาธารณสุขศาสตรดุษฎีบัณฑิต (ส.ด.) สาขาวิชาสาธารณสุขศาสตร์",
+                edu_phd_uni: "มหาวิทยาลัยขอนแก่น (Khon Kaen University)",
+                edu_msc_deg: "สาธารณสุขศาสตรมหาบัณฑิต (ส.ม.) สาขาวิชาอนามัยสิ่งแวดล้อม",
+                edu_msc_uni: "มหาวิทยาลัยขอนแก่น (Khon Kaen University)",
+                edu_bsc_deg: "สาธารณสุขศาสตรบัณฑิต (ส.บ.) สาขาวิชาสาธารณสุขศาสตร์",
+                edu_bsc_uni: "มหาวิทยาลัยมหาสารคาม (Mahasarakham University)",
+                sec_publications: "ผลงานวิจัยและบทความวิชาการ",
+                pub_subtitle: "ผลงานตีพิมพ์ทางวิชาการที่ผ่านการประเมินโดยผู้ทรงคุณวุฒิ",
+                view_all_scholar: "ดูรายการผลงานตีพิมพ์ทั้งหมดบน Google Scholar",
+                sec_teaching: "ภาระงานสอนและบทบาททางวิชาการ",
+                teach_grad: "ระดับบัณฑิตศึกษา",
+                teach_grad_title: "หลักสูตรสาธารณสุขศาสตรมหาบัณฑิต (ส.ม.)",
+                teach_grad_desc: "อาจารย์ผู้สอนและอาจารย์ที่ปรึกษาวิทยานิพนธ์/การค้นคว้าอิสระ ด้านระเบียบวิธีวิจัยทางสาธารณสุข อนามัยสิ่งแวดล้อม และระบบสุขภาพ",
+                teach_undergrad: "ระดับปริญญาตรี",
+                teach_undergrad_title: "หลักสูตรสาธารณสุขศาสตรบัณฑิต (ส.บ.)",
+                teach_undergrad_desc: "อาจารย์ประจำหลักสูตร สาขาวิชาสาธารณสุขชุมชน และสาขาวิชาทันตสาธารณสุข ดูแลการฝึกปฏิบัติการทางสาธารณสุขในชุมชน",
+                sec_contact: "ข้อมูลการติดต่อ",
+                contact_org: "วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น",
+                contact_address: "90/1 ถนนอนามัย ตำบลในเมือง อำเภอเมืองขอนแก่น จังหวัดขอนแก่น 40000"
+            },
+            en: {
+                nav_name: "Dr. Bandit Nitkhamhan",
+                nav_about: "About",
+                nav_education: "Education",
+                nav_publications: "Publications",
+                nav_teaching: "Teaching",
+                nav_contact: "Contact",
+                hero_badge: "Lecturer • Public Health Researcher",
+                hero_title: "Dr. Bandit Nitkhamhan",
+                hero_subtitle: "Doctor of Public Health (Dr.P.H.)",
+                hero_affiliation: "Lecturer, Sirindhorn College of Public Health, Khon Kaen<br>Faculty of Public Health and Allied Health Sciences, Praboromarajchanok Institute",
+                hero_bio: "Specializing in Public Health Systems, Primary Health Care evaluation, Environmental Health, health service efficiency in Sub-district Health Promoting Hospitals (SHPH), and social disparities in health among the working-age population.",
+                btn_view_papers: "Publications",
+                btn_copy_email: "Copy Email",
+                interests_label: "Research Interests & Expertise",
+                sec_education: "Education",
+                edu_phd_deg: "Doctor of Public Health (Dr.P.H.) in Public Health",
+                edu_phd_uni: "Khon Kaen University, Thailand",
+                edu_msc_deg: "Master of Public Health (M.P.H.) in Environmental Health",
+                edu_msc_uni: "Khon Kaen University, Thailand",
+                edu_bsc_deg: "Bachelor of Public Health (B.P.H.)",
+                edu_bsc_uni: "Mahasarakham University, Thailand",
+                sec_publications: "Selected Publications",
+                pub_subtitle: "Peer-reviewed journal articles and research reports",
+                view_all_scholar: "View complete publication list on Google Scholar",
+                sec_teaching: "Teaching & Academic Roles",
+                teach_grad: "Graduate Level",
+                teach_grad_title: "Master of Public Health Program (M.P.H.)",
+                teach_grad_desc: "Lecturer and Thesis Advisor in Public Health Research Methodology, Environmental Health, and Health Systems Management.",
+                teach_undergrad: "Undergraduate Level",
+                teach_undergrad_title: "Bachelor of Public Health Program (B.P.H.)",
+                teach_undergrad_desc: "Faculty member in Community Public Health and Dental Public Health programs, supervising community health practicums.",
+                sec_contact: "Contact Information",
+                contact_org: "Sirindhorn College of Public Health, Khon Kaen",
+                contact_address: "90/1 Anamai Rd., Nai Mueang, Mueang Khon Kaen, Khon Kaen 40000, Thailand"
+            }
+        };
+
+        // 3. Render Publications
+        function renderPublications(items) {
+            const container = document.getElementById('publicationsList');
+            if (!items.length) {
+                container.innerHTML = `<p class="text-sm text-stone-500 py-6 text-center">ไม่พบรายการผลงานวิจัยที่ตรงกับคำค้นหา</p>`;
+                return;
+            }
+
+            container.innerHTML = items.map((pub, idx) => {
+                const badgeClass = pub.type === 'international' 
+                    ? 'bg-teal-700/10 text-teal-800 dark:text-teal-300' 
+                    : 'bg-stone-200/70 dark:bg-stone-800 text-stone-600 dark:text-stone-400';
+                const badgeText = pub.type === 'international' ? 'International' : 'National / TCI';
+                const citationStr = `${pub.authors} (${pub.year}). ${pub.title}. ${pub.journal}.`;
+
+                return `
+                <article class="p-5 rounded-2xl bg-white dark:bg-stone-800/40 border border-stone-200/80 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-700 transition-all space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-semibold text-stone-900 dark:text-white">${pub.year}</span>
+                            <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${badgeClass}">${badgeText}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="copyText('${citationStr.replace(/'/g, "\\'")}', 'คัดลอกรูปแบบการอ้างอิงแล้ว')" class="text-xs text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 flex items-center gap-1 transition-colors" title="Copy Citation">
+                                <i data-lucide="quote" class="w-3.5 h-3.5"></i>
+                                <span class="hidden sm:inline">Cite</span>
+                            </button>
+                            ${pub.url ? `
+                            <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="text-xs text-teal-700 dark:text-teal-400 hover:underline flex items-center gap-1">
+                                <span>Link</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>` : ''}
+                        </div>
+                    </div>
+                    <h3 class="font-medium text-sm sm:text-base text-stone-900 dark:text-stone-100 leading-snug">
+                        ${pub.title}
+                    </h3>
+                    <p class="text-xs text-stone-600 dark:text-stone-400">
+                        ${pub.authors}
+                    </p>
+                    <p class="text-xs italic text-stone-500 dark:text-stone-500">
+                        ${pub.journal} ${pub.doi ? `• DOI: ${pub.doi}` : ''}
+                    </p>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // 4. Filter Publications
+        function filterPublications() {
+            const query = document.getElementById('pubSearch').value.toLowerCase().trim();
+            const type = document.getElementById('pubTypeFilter').value;
+
+            const filtered = publications.filter(pub => {
+                const matchesType = type === 'all' || pub.type === type;
+                const matchesQuery = !query || 
+                    pub.title.toLowerCase().includes(query) ||
+                    pub.authors.toLowerCase().includes(query) ||
+                    pub.journal.toLowerCase().includes(query) ||
+                    pub.year.includes(query);
+                return matchesType && matchesQuery;
+            });
+
+            renderPublications(filtered);
+        }
+
+        // 5. Toggle Language
+        function toggleLanguage() {
+            currentLang = currentLang === 'th' ? 'en' : 'th';
+            document.getElementById('langToggle').textContent = currentLang === 'th' ? 'EN' : 'TH';
+            document.documentElement.lang = currentLang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) {
+                    el.innerHTML = i18n[currentLang][key];
+                }
+            });
+        }
+
+        // 6. Dark Mode Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        // 7. Mobile Menu Toggle
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+
+        // 8. Clipboard Helper (Iframe-safe using execCommand)
+        function copyText(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyEmail() {
+            const email = document.getElementById('emailText').textContent.trim();
+            copyText(email, currentLang === 'th' ? `คัดลอกอีเมล ${email} แล้ว` : `Copied ${email} to clipboard`);
+        }
+
+        // 9. Toast Notification
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('translate-y-16', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-16', 'opacity-0');
+            }, 2800);
+        }
+
+        // 10. Initialization on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check saved theme preference
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            renderPublications(publications);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
